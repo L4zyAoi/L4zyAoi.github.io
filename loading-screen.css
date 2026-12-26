@@ -1,0 +1,10 @@
+:root{
+  --ls-red:#e5484d; --ls-yellow:#f5b301; --ls-green:#30c75e;                                      /* LED states */
+  --ls-loader-bg:#1b1d2a; --ls-text-light:#ececf1;                                                  /* loader backdrop, light text */
+  --ls-cart:#4b5bd6; --ls-cart-grip:#3a47ad; --ls-cart-label:#f2e9c9;                             /* cartridge */
+  --ls-pin-light:#d4a93a; --ls-pin-dark:#8a6d1c;                                                    /* cartridge pins */
+  --ls-console:#d9d6cf; --ls-track:#a9a59b; --ls-slot:#2a2a33;                                    /* console */
+  --ls-monitor:#3b3d4f; --ls-screen-off:#8c8f99; --ls-screen-on:#ece9e1;                          /* monitor */
+  --ls-paper:#f4f3ef; --ls-ink:#22232b; --ls-white:#fff; --ls-paper-line:#dedbd2;               /* page, light */
+  --ls-night:#15161c; --ls-night-card:#1f2029; --ls-night-line:#31323d;                           /* page, dark */
+}
