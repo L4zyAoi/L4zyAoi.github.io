@@ -7,7 +7,8 @@
     <title>My Portfolio</title>
 </head>
 <body>
-    <div id="loader">
+    <div id="loader" data-state="unload" role="status" aria-live="polite" aria-busy="true">
+        <button class="skip" id="skip" type="button">Skip</button>
         <div class="stage">
             <div class="cart">
                 <div class="cart-body">
@@ -27,12 +28,10 @@
                 <div class="bezel">
                     <div class="screen"></div>
                 </div>
-                <div class="neck">
-                    <div class="base"></div>
-                </div>
+                <div class="neck"></div>
+                <div class="base"></div>
             </div>
         </div>
-    </div>
     <div class="caption">
         <span class="status" id="status">Unload</span>
         <span class="pct" id="pct">0%</span>
