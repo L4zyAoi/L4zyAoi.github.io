@@ -82,23 +82,19 @@
             <div class="wrap">
               <h2>Pick a cartridge</h2>
               <div class="shelf">
-                <button class="game g1" type="button" aria-pressed="false" aria-controls="details" aria-label="Project 1"
-                  data-title="Name 1" data-tags="Tags 1" data-text="Imagine this is a really cool description" data-points="Something something important">
-                  <span class="box" aria-hidden="true"><span class="top"></span><span class="spine">Project 1</span><span class="cover"><i></i><b>Project 1</b></span></span>
+                <button class="game g1" type="button" aria-haspopup="dialog" aria-label="Project 1"
+                  data-title="Name 1" data-tags="Tags 1" data-text="Imagine this is a really cool description" data-points="Something something important" data-thumb="">
+                  <span class="strip">Project 1</span>
                 </button>
-                <button class="game g2" type="button" aria-pressed="false" aria-controls="details" aria-label="Project 2"
-                  data-title="Name 2" data-tags="Tags 2" data-text="Imagine this is a really cool description, part 2" data-points="Something something important 2">
-                  <span class="box" aria-hidden="true"><span class="top"></span><span class="spine">Project 2</span><span class="cover"><i></i><b>Project 2</b></span></span>
+                <button class="game g2" type="button" aria-haspopup="dialog" aria-label="Project 2"
+                  data-title="Name 2" data-tags="Tags 2" data-text="Imagine this is a really cool description, part 2" data-points="Something something important 2" data-thumb="">
+                  <span class="strip">Project 2</span>
                 </button>
-                <button class="game g3" type="button" aria-pressed="false" aria-controls="details" aria-label="Project 3"
-                  data-title="Name 3" data-tags="Tags 3" data-text="Imagine this is a really cool description, remake" data-points="Something something important 3">
-                  <span class="box" aria-hidden="true"><span class="top"></span><span class="spine">Project 3</span><span class="cover"><i></i><b>Project 3</b></span></span>
+                <button class="game g3" type="button" aria-haspopup="dialog" aria-label="Project 3"
+                  data-title="Name 3" data-tags="Tags 3" data-text="Imagine this is a really cool description, remake" data-points="Something something important 3" data-thumb="">
+                  <span class="strip">Project 3</span>
                 </button>
               </div>
-              <p class="hint" id="hint">Choose a cartridge to pull it off the shelf.</p>
-              <div class="details" id="details" aria-live="polite"><div>
-                <article class="tv"><h3 id="g-title"></h3><p id="g-text"></p><ul id="g-points"></ul><p class="tags" id="g-tags"></p></article>
-              </div></div>
             </div>
           </section>
 
@@ -125,14 +121,70 @@
         </footer>
       </main>
 
+      <dialog id="cart-view" aria-labelledby="g-title">
+        <div class="cartridge">
+          <div class="edge" aria-hidden="true"><span class="strip"></span></div>
+          <div class="front">
+            <div class="ridges" aria-hidden="true"></div>
+            <div class="sticker">
+              <button class="close" type="button" aria-label="Put cartridge back">✕</button>
+              <div class="thumb"><img id="g-img" alt="" hidden></div>
+              <h3 id="g-title"></h3><p id="g-text"></p><ul id="g-points"></ul><p class="tags" id="g-tags"></p>
+            </div>
+            <div class="arrow" aria-hidden="true"></div>
+          </div>
+        </div>
+      </dialog>
+
       <script>
-      document.querySelectorAll('.game').forEach(function (b) {
-        b.addEventListener('click', function () {
-          document.querySelectorAll('.game').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-          ['title', 'text', 'tags'].forEach(function (k) { document.getElementById('g-' + k).textContent = b.dataset[k]; });
-        });
-      });
-    </script>
-    <script src="loading.js"></script>
+        (function () {
+          function $(id) { return document.getElementById(id); }
+          var view = $('cart-view'), cart = view.querySelector('.cartridge'), active = null, closing = false;
+          var END = 'translate(0px,0px) scale(1) translateZ(0px) rotateY(0deg)';
+          var time = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 650;
+          var ease = 'cubic-bezier(.3,.7,.2,1)';
+
+          function onShelf(spine) {
+            var s = spine.getBoundingClientRect(), r = cart.getBoundingClientRect();
+            return 'translate(' + (s.left + s.width / 2 - r.left - r.width / 2) + 'px,' + (s.top + s.height / 2 - r.top - r.height / 2) + 'px) ' +
+              'scale(' + s.height / r.height + ') translateZ(' + -r.width / 2 + 'px) rotateY(90deg)';
+          }
+          function open(b) {
+            var d = b.dataset;
+            active = b;
+            ['title', 'text', 'tags'].forEach(function (k) { $('g-' + k).textContent = d[k]; });
+            $('g-points').replaceChildren.apply($('g-points'), d.points.split('|').map(function (t) {
+              var li = document.createElement('li'); li.textContent = t; return li;
+            }));
+            $('g-img').hidden = !d.thumb;
+            if (d.thumb) { $('g-img').src = d.thumb; $('g-img').alt = d.title + ' screenshot'; }
+            view.querySelector('.edge .strip').textContent = d.title;
+            view.className = b.classList[1];
+            view.showModal();
+            view.querySelector('.sticker').scrollTop = 0;
+            b.classList.add('out');
+            view.classList.add('turning');
+            cart.animate([{ transform: onShelf(b) }, { transform: END }], { duration: time, easing: ease })
+              .onfinish = function () { if (!closing) view.classList.remove('turning'); };
+          }
+          function close() {
+            if (!active || closing) return;
+            closing = true;
+            view.classList.add('turning');
+            var a = cart.animate([{ transform: END }, { transform: onShelf(active) }], { duration: time, easing: ease, fill: 'forwards' });
+            a.onfinish = function () { view.close(); a.cancel(); };
+          }
+          view.addEventListener('close', function () {
+            if (!active) return;
+            active.classList.remove('out'); active.focus({ preventScroll: true });
+            active = null; closing = false;
+          });
+          view.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+          view.addEventListener('click', function (e) { if (e.target === view) close(); });
+          view.querySelector('.close').addEventListener('click', close);
+          document.querySelectorAll('.game').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+        })();
+      </script>
+      <script src="loading.js"></script>
 </body>
 </html>
