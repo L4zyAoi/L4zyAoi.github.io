@@ -79,22 +79,28 @@
         </header>
 
         <section id="projects" class="library">
-          <div class="wrap">
-            <h2>Pick a cartridge</h2>
-            <div class="play">
+            <div class="wrap">
+              <h2>Pick a cartridge</h2>
               <div class="shelf">
-                <button class="game g1" aria-pressed="true" data-title="Project 1" data-tags="Tags 1" data-text="Imagine this is a really cool description">Project 1</button>
-                <button class="game g2" aria-pressed="false" data-title="Project 2" data-tags="Tags 2" data-text="Imagine this is a really cool description, part 2">Project 2</button>
-                <button class="game g3" aria-pressed="false" data-title="Project 3" data-tags="Tags 3" data-text="Imagine this is a really cool description, remake">Project 3</button>
+                <button class="game g1" type="button" aria-pressed="false" aria-controls="details" aria-label="Project 1"
+                  data-title="Name 1" data-tags="Tags 1" data-text="Imagine this is a really cool description" data-points="Something something important">
+                  <span class="box" aria-hidden="true"><span class="top"></span><span class="spine">Project 1</span><span class="cover"><i></i><b>Project 1</b></span></span>
+                </button>
+                <button class="game g2" type="button" aria-pressed="false" aria-controls="details" aria-label="Project 2"
+                  data-title="Name 2" data-tags="Tags 2" data-text="Imagine this is a really cool description, part 2" data-points="Something something important 2">
+                  <span class="box" aria-hidden="true"><span class="top"></span><span class="spine">Project 2</span><span class="cover"><i></i><b>Project 2</b></span></span>
+                </button>
+                <button class="game g3" type="button" aria-pressed="false" aria-controls="details" aria-label="Project 3"
+                  data-title="Name 3" data-tags="Tags 3" data-text="Imagine this is a really cool description, remake" data-points="Something something important 3">
+                  <span class="box" aria-hidden="true"><span class="top"></span><span class="spine">Project 3</span><span class="cover"><i></i><b>Project 3</b></span></span>
+                </button>
               </div>
-              <div class="tv" aria-live="polite">
-                <h3 id="g-title">Project 1</h3>
-                <p id="g-text">Imagine this is a really cool description</p>
-                <p class="tags" id="g-tags">Tags 1</p>
-              </div>
+              <p class="hint" id="hint">Choose a cartridge to pull it off the shelf.</p>
+              <div class="details" id="details" aria-live="polite"><div>
+                <article class="tv"><h3 id="g-title"></h3><p id="g-text"></p><ul id="g-points"></ul><p class="tags" id="g-tags"></p></article>
+              </div></div>
             </div>
-          </div>
-        </section>
+          </section>
 
         <section id="about" class="about wrap">
           <h2>About me</h2>
