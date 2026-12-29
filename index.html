@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <title>My Portfolio</title>
+    <script>
+    (function () {
+      var c = document.documentElement.classList, seen = false;
+      // Testing: add "?intro" to the URL to replay
+      // TODO: Remove dis afterwards
+      var force = /[?&]intro\b/.test(location.search);
+      try { seen = localStorage.getItem('intro-v1') === '1'; } catch (e) {}
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      c.add(force || !(seen || reduce) ? 'intro' : 'no-intro');
+      // failsafe: if intro never loads, don't leave visitors stuck
+      setTimeout(function () { if (!window.CartridgeLoader) c.replace('intro', 'no-intro'); }, 5000);
+    })();
+    </script>
+    <link rel="stylesheet" href="./loading-screen.css">
 </head>
 <body>
     <div id="loader" data-state="unload" role="status" aria-live="polite" aria-busy="true">
@@ -42,52 +56,77 @@
           <div class="sk-grid"><div class="sk sk-tile"></div><div class="sk sk-tile"></div><div class="sk sk-tile"></div><div class="sk sk-tile"></div><div class="sk sk-tile"></div><div class="sk sk-tile"></div></div>
           <div class="sk sk-btn"></div>
         </div>
-    </header>
+      </div>
+    </div>
+      <div id="quick" role="status" aria-label="Loading"><div class="q-track"><div class="q-bar"></div></div></div>
+      <nav class="nav">
+        <a class="brand" href="#top">LazyAoi</a>
+        <div><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+      </nav>
 
-    <section class="about-me">
-        <div class="container">
-            <h2>About Me</h2>
-            <p>Just a dumb guy trying to find his reason to live.</p>
-            <br>
-            <p>(Man, why did i give this so much space that i cant even fill it)</p>
-        </div>
-    </section>
+      <main id="top">
+        <header class="hero wrap">
+          <div>
+            <h1>Bla bla header be here</h1>
+            <p>Something something introduction</p>
+            <a class="btn" href="#projects">See my projects</a>
+          </div>
+          <dl class="facts">
+            <div><dt>Building now</dt><dd>This portfolio</dd></div>
+            <div><dt>Facts 1</dt><dd>Idk what to put yet</dd></div>
+            <div><dt>Facts 2</dt><dd>No srly, idk what to put</dd></div>
+          </dl>
+        </header>
 
-    <section class="projects">
-        <div class="container">
-            <h2>Projects</h2>
-            <div class="project">
-                <h3>Project 1</h3>
-                <p>Nah fam, the project is so bad, I don't wanna talk 'bout it</p>
+        <section id="projects" class="library">
+          <div class="wrap">
+            <h2>Pick a cartridge</h2>
+            <div class="play">
+              <div class="shelf">
+                <button class="game g1" aria-pressed="true" data-title="Project 1" data-tags="Tags 1" data-text="Imagine this is a really cool description">Project 1</button>
+                <button class="game g2" aria-pressed="false" data-title="Project 2" data-tags="Tags 2" data-text="Imagine this is a really cool description, part 2">Project 2</button>
+                <button class="game g3" aria-pressed="false" data-title="Project 3" data-tags="Tags 3" data-text="Imagine this is a really cool description, remake">Project 3</button>
+              </div>
+              <div class="tv" aria-live="polite">
+                <h3 id="g-title">Project 1</h3>
+                <p id="g-text">Imagine this is a really cool description</p>
+                <p class="tags" id="g-tags">Tags 1</p>
+              </div>
             </div>
-            <div class="project">
-                <h3>Project 2</h3>
-                <p>Nothing here, I just like even numbers.</p>
-            </div>
-            
-        </div>
-    </section>
+          </div>
+        </section>
 
-    <section class="contact">
-        <div class="container">
-            <h2>Contact</h2>
-            <p>Email: pounding.urmom@urroom.com</p>
-            <p>I'm pretty much antisocial, so ━━(￣ー￣*|||━━</p>
-        </div>
-    </section>
+        <section id="about" class="about wrap">
+          <h2>About me</h2>
+          <div class="cols">
+            <p class="lead">Whatever I do, I will break it.</p>
+            <ul>
+              <li><b>List 1</b>Items</li>
+              <li><b>List 2</b>Items</li>
+              <li><b>List 3</b>Items</li>
+              <li><b>List 4</b>Items</li>
+            </ul>
+          </div>
+        </section>
 
-    <section class="ad" id="adSection">
-        <div class="close-btn" onclick="closeAd()">X</div>
-        <div class="ad-content">
-            <h2>TRADE OFFER</h2>
-            <div class="ad-image">
-                <img src="touhou-fumo.gif" alt="FUMO FUMO">
-            </div>
-            <p>Click here for free ROBUX!</p>
-            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" id="learnMoreBtn">CLICK ME UWU</a>
-        </div>
-    </section>
-    
-    <script src="ad.js"></script>
+        <footer id="contact" class="contact">
+          <div class="wrap">
+            <h2>Contact me</h2>
+            <p>To me, my bugs.</p>
+            <a class="btn" href="mailto:you@example.com">Email me</a>
+            <a class="btn ghost" href="https://github.com/">GitHub profile</a>
+          </div>
+        </footer>
+      </main>
+
+      <script>
+      document.querySelectorAll('.game').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('.game').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+          ['title', 'text', 'tags'].forEach(function (k) { document.getElementById('g-' + k).textContent = b.dataset[k]; });
+        });
+      });
+    </script>
+    <script src="loading.js"></script>
 </body>
 </html>
