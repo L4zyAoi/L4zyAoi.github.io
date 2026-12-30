@@ -5,59 +5,188 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <title>My Portfolio</title>
+    <script>
+    (function () {
+      var c = document.documentElement.classList, seen = false;
+      // Testing: add "?intro" to the URL to replay
+      // TODO: Remove dis afterwards
+      var force = /[?&]intro\b/.test(location.search);
+      try { seen = localStorage.getItem('intro-v1') === '1'; } catch (e) {}
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      c.add(force || !(seen || reduce) ? 'intro' : 'no-intro');
+      // failsafe: if intro never loads, don't leave visitors stuck
+      setTimeout(function () { if (!window.CartridgeLoader) c.replace('intro', 'no-intro'); }, 5000);
+    })();
+    </script>
+    <link rel="stylesheet" href="./loading-screen.css">
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>Welcum to ma page</h1>
-            <p>(it's legit and definately not fake)</p>
-        </div>
-    </header>
-
-    <section class="about-me">
-        <div class="container">
-            <h2>About Me</h2>
-            <p>Just a dumb guy trying to find his reason to live.</p>
-            <br>
-            <p>(Man, why did i give this so much space that i cant even fill it)</p>
-        </div>
-    </section>
-
-    <section class="projects">
-        <div class="container">
-            <h2>Projects</h2>
-            <div class="project">
-                <h3>Project 1</h3>
-                <p>Nah fam, the project is so bad, I don't wanna talk 'bout it</p>
+    <div id="loader" data-state="unload" role="status" aria-live="polite" aria-busy="true">
+        <button class="skip" id="skip" type="button">Skip</button>
+        <div class="stage">
+            <div class="cart">
+                <div class="cart-body">
+                    <div class="grip"></div>
+                    <div class="label"></div>
+                    <div class="pins"></div>
+                </div>
             </div>
-            <div class="project">
-                <h3>Project 2</h3>
-                <p>Nothing here, I just like even numbers.</p>
+            <div class="console">
+                <div class="slot"></div>
+                <div class="led"></div>
+                <div class="track">
+                    <div class="fill"></div>
+                </div>
             </div>
-            
-        </div>
-    </section>
-
-    <section class="contact">
-        <div class="container">
-            <h2>Contact</h2>
-            <p>Email: pounding.urmom@urroom.com</p>
-            <p>I'm pretty much antisocial, so ━━(￣ー￣*|||━━</p>
-        </div>
-    </section>
-
-    <section class="ad" id="adSection">
-        <div class="close-btn" onclick="closeAd()">X</div>
-        <div class="ad-content">
-            <h2>TRADE OFFER</h2>
-            <div class="ad-image">
-                <img src="touhou-fumo.gif" alt="FUMO FUMO">
+            <div class="monitor">
+                <div class="bezel">
+                    <div class="screen"></div>
+                </div>
+                <div class="neck"></div>
+                <div class="base"></div>
             </div>
-            <p>Click here for free ROBUX!</p>
-            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" id="learnMoreBtn">CLICK ME UWU</a>
         </div>
-    </section>
-    
-    <script src="ad.js"></script>
+    <div class="caption">
+        <span class="status" id="status">Unload</span>
+        <span class="pct" id="pct">0%</span>
+    </div>
+    <div class="skeleton" aria-hidden="true">
+        <div class="sk-page">
+          <div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div>
+          <div class="sk-grid"><div class="sk sk-tile"></div><div class="sk sk-tile"></div><div class="sk sk-tile"></div><div class="sk sk-tile"></div><div class="sk sk-tile"></div><div class="sk sk-tile"></div></div>
+          <div class="sk sk-btn"></div>
+        </div>
+      </div>
+    </div>
+      <div id="quick" role="status" aria-label="Loading"><div class="q-track"><div class="q-bar"></div></div></div>
+      <nav class="nav">
+        <a class="brand" href="#top">LazyAoi</a>
+        <div><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+      </nav>
+
+      <main id="top">
+        <header class="hero wrap">
+          <div>
+            <h1>Bla bla header be here</h1>
+            <p>Something something introduction</p>
+            <a class="btn" href="#projects">See my projects</a>
+          </div>
+          <dl class="facts">
+            <div><dt>Building now</dt><dd>This portfolio</dd></div>
+            <div><dt>Facts 1</dt><dd>Idk what to put yet</dd></div>
+            <div><dt>Facts 2</dt><dd>No srly, idk what to put</dd></div>
+          </dl>
+        </header>
+
+        <section id="projects" class="library">
+            <div class="wrap">
+              <h2>Pick a cartridge</h2>
+              <div class="shelf">
+                <button class="game g1" type="button" aria-haspopup="dialog" aria-label="Project 1"
+                  data-title="Name 1" data-tags="Tags 1" data-text="Imagine this is a really cool description" data-points="Something something important" data-thumb="">
+                  <span class="top"><span class="grooves"></span><span class="lbl">Project 1</span></span>
+                </button>
+                <button class="game g2" type="button" aria-haspopup="dialog" aria-label="Project 2"
+                  data-title="Name 2" data-tags="Tags 2" data-text="Imagine this is a really cool description, part 2" data-points="Something something important 2" data-thumb="">
+                  <span class="top"><span class="grooves"></span><span class="lbl">Project 2</span></span>
+                </button>
+                <button class="game g3" type="button" aria-haspopup="dialog" aria-label="Project 3"
+                  data-title="Name 3" data-tags="Tags 3" data-text="Imagine this is a really cool description, remake" data-points="Something something important 3" data-thumb="">
+                  <span class="top"><span class="grooves"></span><span class="lbl">Project 3</span></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+        <section id="about" class="about wrap">
+          <h2>About me</h2>
+          <div class="cols">
+            <p class="lead">Whatever I do, I will break it.</p>
+            <ul>
+              <li><b>List 1</b>Items</li>
+              <li><b>List 2</b>Items</li>
+              <li><b>List 3</b>Items</li>
+              <li><b>List 4</b>Items</li>
+            </ul>
+          </div>
+        </section>
+
+        <footer id="contact" class="contact">
+          <div class="wrap">
+            <h2>Contact me</h2>
+            <p>To me, my bugs.</p>
+            <a class="btn" href="mailto:you@example.com">Email me</a>
+            <a class="btn ghost" href="https://github.com/">GitHub profile</a>
+          </div>
+        </footer>
+      </main>
+
+      <dialog id="cart-view" aria-labelledby="g-title">
+        <div class="cartridge">
+          <div class="edge top" aria-hidden="true"><span class="grooves"></span><span class="lbl"></span></div>
+          <div class="front">
+            <div class="ridges" aria-hidden="true"></div>
+            <div class="sticker">
+              <button class="close" type="button" aria-label="Put cartridge back">✕</button>
+              <div class="thumb"><img id="g-img" alt="" hidden></div>
+              <h3 id="g-title"></h3><p id="g-text"></p><ul id="g-points"></ul><p class="tags" id="g-tags"></p>
+            </div>
+            <div class="arrow" aria-hidden="true"></div>
+          </div>
+        </div>
+      </dialog>
+
+      <script>
+        (function () {
+          function $(id) { return document.getElementById(id); }
+          var view = $('cart-view'), cart = view.querySelector('.cartridge'), active = null, closing = false;
+          var END = 'translate(0px,0px) scale(1) translateZ(0px) rotateX(0deg)';
+          var time = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 650;
+          var ease = 'cubic-bezier(.3,.7,.2,1)';
+
+          function onShelf(piece) {
+            var s = piece.querySelector('.top').getBoundingClientRect(), r = cart.getBoundingClientRect();
+            var k = s.width / r.width, depth = cart.querySelector('.edge').offsetHeight;
+            return 'translate(' + (s.left + s.width / 2 - r.left - r.width / 2) + 'px,' +
+              (s.top + s.height / 2 - r.top - r.height / 2 + depth * k / 2) + 'px) ' +
+              'scale(' + k + ') translateZ(' + -r.height / 2 + 'px) rotateX(-90deg)';
+          }
+          function open(b) {
+            var d = b.dataset;
+            active = b;
+            ['title', 'text', 'tags'].forEach(function (k) { $('g-' + k).textContent = d[k]; });
+            $('g-points').replaceChildren.apply($('g-points'), d.points.split('|').map(function (t) {
+              var li = document.createElement('li'); li.textContent = t; return li;
+            }));
+            $('g-img').hidden = !d.thumb;
+            if (d.thumb) { $('g-img').src = d.thumb; $('g-img').alt = d.title + ' screenshot'; }
+            view.querySelector('.edge .lbl').textContent = d.title;
+            view.className = b.classList[1];
+            view.showModal();
+            view.querySelector('.sticker').scrollTop = 0;
+            b.classList.add('out');
+            view.classList.add('turning');
+            cart.animate([{ transform: onShelf(b) }, { transform: END }], { duration: time, easing: ease })
+              .onfinish = function () { if (!closing) view.classList.remove('turning'); };
+          }
+          function close() {
+            if (!active || closing) return;
+            closing = true;
+            view.classList.add('turning');
+            var a = cart.animate([{ transform: END }, { transform: onShelf(active) }], { duration: time, easing: ease, fill: 'forwards' });
+            a.onfinish = function () { view.close(); a.cancel(); };
+          }
+          view.addEventListener('close', function () {
+            if (!active) return;
+            active.classList.remove('out'); active.focus({ preventScroll: true });
+            active = null; closing = false;
+          });
+          view.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+          view.addEventListener('click', function (e) { if (e.target === view) close(); });
+          view.querySelector('.close').addEventListener('click', close);
+          document.querySelectorAll('.game').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+        })();
+      </script>
+      <script src="loading.js"></script>
 </body>
 </html>
